@@ -1,0 +1,38 @@
+.achievement[data-media="seal"] { --thumbnail-width: 86px; }
+
+[data-media="seal"] .achievement-image {
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 6px;
+  background: #fff;
+}
+
+.achievement[data-media="seal"]:has(.school-photo:not([hidden])) {
+  grid-template-columns: var(--thumbnail-width) minmax(0, 1fr) clamp(135px, 22%, 220px);
+}
+
+.school-photo {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+.school-photo:hover { border-color: var(--accent); }
+.school-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.school-photo span { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 9px; }
+.school-photo .icon { width: 14px; height: 14px; }
+
+@media (max-width: 760px) {
+  .achievement[data-media="seal"]:has(.school-photo:not([hidden])) {
+    grid-template-columns: var(--thumbnail-width) minmax(0, 1fr);
+  }
+  .school-photo { width: min(100%, 360px); grid-column: 1 / -1; }
+}
+
+@media (max-width: 430px) {
+  .achievement[data-media="seal"] { --thumbnail-width: 57px; }
+}

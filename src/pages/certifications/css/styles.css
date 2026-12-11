@@ -1,0 +1,12 @@
+.achievement[data-media="badge"] { --thumbnail-width: 74px; }
+
+[data-media="badge"] .achievement-image {
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 6px;
+  background: #fff;
+}
+
+@media (max-width: 430px) {
+  .achievement[data-media="badge"] { --thumbnail-width: 55px; }
+}

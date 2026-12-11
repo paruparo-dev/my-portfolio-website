@@ -1,0 +1,10 @@
+.achievement[data-media="award"] { --thumbnail-width: 148px; }
+
+[data-media="award"] .achievement-image {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 430px) {
+  .achievement[data-media="award"] { --thumbnail-width: clamp(66px, 22vw, 92px); }
+}

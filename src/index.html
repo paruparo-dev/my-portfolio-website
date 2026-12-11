@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The personal portfolio of paruparo-dev.">
+  <meta name="version" content="1.0.0">
+  <title>Portfolio | paruparo-dev</title>
+  <script>
+    // Preserve links to sections from the original single-page portfolio.
+    const fragment = location.hash.slice(1);
+    const pages = new Map([
+      ["education", "education"],
+      ["awards", "awards"],
+      ["certifications", "certifications"],
+      ["about", "about-me"],
+      ["about-me", "about-me"],
+    ]);
+    const page = pages.get(fragment) ?? "projects";
+    const anchor = ["projects", "contact", "main"].includes(fragment) ? location.hash : "";
+    location.replace(`pages/${page}/index.html${location.search}${anchor}`);
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="site-inner">
+    <h1>paruparo-dev</h1>
+    <nav aria-label="Portfolio pages">
+      <ul class="entry-links">
+        <li><a class="fallback-link" href="pages/projects/index.html">Projects</a></li>
+        <li><a class="fallback-link" href="pages/education/index.html">Education</a></li>
+        <li><a class="fallback-link" href="pages/awards/index.html">Awards</a></li>
+        <li><a class="fallback-link" href="pages/certifications/index.html">Certifications</a></li>
+        <li><a class="fallback-link" href="pages/about-me/index.html">About Me</a></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>
